@@ -202,7 +202,8 @@ the I and Q coefficients through the PL to the PS, feed the PlutoSDR acquisition
 
 Python induces a huge footprint on the size of the binary image loaded as RAMdisk. Avoiding Python while accessing GNU Radio functionalities is achieved by calling such functions from C++. As an example of the source to sound card example, the following program allows for generating the continuous tone without requiring Python on the PS.
 
-<source lang="c++">#include <iostream>
+```C++
+#include <iostream>
 #include <gnuradio/top_block.h>
 #include <gnuradio/blocks/file_source.h>
 #include <gnuradio/blocks/throttle.h>
@@ -229,4 +230,5 @@ int main(void)
  top_block->stop();
  top_block->wait();
  return EXIT_SUCCESS;
-}</source>
+}
+'''
