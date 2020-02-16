@@ -1,12 +1,12 @@
 <span>'''Pluto: using a sigma-delta audio output'''</span><br />
  <br />
-G. Goavec-Mérou, J.-M Friedt<br />
+G. Goavec-Merou, J.-M Friedt<br />
  <br />
 
 
 The investigation of the PlutoSDR hardware, combining an AD9363 radiofrequency frontend and a Zynq processor, aims at exploiting at best all functionalities of the platform. In https://www.github.com/oscimp/PlutoSDR/doc we focused the investigation on the Zynq by demonstrating the integration of GNU Radio on the processing system (PS) of the Zynq as provided by the buildroot framework, hence providing a flexible software environment for exploiting at best the embedded ARM processor. In the current investigation, we focus on the programmable logic (PL) and aim at demonstrating how to add functionalities to the FPGA without interfering with the existing AD9363 communication blocks. Interacting with these blocks will be the topic of another tutorial. In the context of a fully autonomous commercial broadcast FM radio receiver, we wish to add sound generation capability to the PL by integrating a sound card capability. The final demonstration will be data acquisition from the AD9363 using ADi’s processing blocks, transfer to the PS in charge of FM demodulation and sound generation, communication with the kernel module emulating ALSA compatibility, and sending the resulting audio stream back to the PL embedding the sound card capability. Hence, this tutorial aims at extending the previous demonstration of processing the FM signal on the PS and streaming the resulting audio signal to the computer using the 0MQ framework by removing the need for the PC acting as a sound card and embedding this audio generation capability in the PL.
 
-[[File:figures/pluto_audio_ann|fig:]] <span id="obj" label="obj">[obj]</span>
+<img src="https://github.com/oscimp/oscimpDigital/blob/master/doc/tutorials/plutosdr/99-gnuradio-audio/figures/pluto_audio_ann.jpg">
 
 Since the PS has no sound controller, the PL design must be adapted to add the IPs needed to provided such a functionality. Furthermore, communicating to the IP in charge of sound generation through the ALSA framework requires updates to the PlutoSDR devicetree describing the hardware configuration.
 
@@ -18,9 +18,10 @@ Since no hardware codec is available on the PlutoSDR, we consider using two GPIO
 
 From a hardware perspective, two GPIOs will be toggled by the PL to generate PWM signals. The PWM to DAC conversion is taken care of by a RC low pass filter bridge connected to each GPIO output as shown in Fig. [[#rf_filter|[rf_filter]]]. The resulting voltage can be directly fed to headphones.
 
-[[File:./figures/RC_filter|frame|none|alt=|caption RC filter with a cutoff frequency of 10.26kHz for converting the <math display="inline">\Sigma\Delta</math> output to a smooth audiofrequency signal driving the headphones.]]
+<span id="rf_filter" label="rf_filter">
+<img src="https://github.com/oscimp/oscimpDigital/blob/master/doc/tutorials/plutosdr/99-gnuradio-audio/figures/RC_filter.jpg" ></span>
 
-<span id="rf_filter" label="rf_filter">[rf_filter]</span>
+RC filter with a cutoff frequency of 10.26kHz for converting the \Sigma\Delta output to a smooth audiofrequency signal driving the headphones.
 
 == HDL sound card implementation ==
 
@@ -32,7 +33,7 @@ The PL will be in charge of toggling the GPIO outputs so that they act as DACs. 
 
 Such results are achieved by updating bitstream generated from the various IPs available on ADi’s repository. Modifying the PlutoSDR bitstream provided by ADi requires first cloning their repository:
 
-<source lang="bash">git clone https://github.com/analogdevicesinc/hdl     # clone repository
+<source lang="bash">git clone https://github.com/analogdevicesinc/hdl   # clone repository
 git checkout 401395cdd1980827fd1f7043ce1a10770f666c64 # select hash of current official git</source>
 To generate the design there are two possibilities:
 
@@ -95,7 +96,9 @@ set_property  -dict {PACKAGE_PIN  R10  IOSTANDARD LVCMOS18} [get_ports bit_left_
 * Pin <span>M12</span> corresponds to <span>L12N</span> (<span>PL_GPIO1</span>) in connector silkscreen (Fig. [[#connector|[connector]]]);
 * Pin <span>R10</span> corresponds to <span>L24N</span> (<span>PL_GPIO2</span>) in connector silkscreen (Fig. [[#connector|[connector]]]).
 
-[[File:./figures/pluto_gpio_connector.pdf|frame|none|alt=|caption Top left: left channel. Bottom: right channel.<span label="connector"></span>]]
+<img src="https://github.com/oscimp/oscimpDigital/blob/master/doc/tutorials/plutosdr/99-gnuradio-audio/figures/pluto_gpio_connector_ann.jpg" >
+
+Top left: left channel. Bottom: right channel.
 
 The design is now ready to be synthesized with <span>make</span>.
 
