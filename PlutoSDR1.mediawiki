@@ -33,8 +33,10 @@ The PL will be in charge of toggling the GPIO outputs so that they act as DACs. 
 
 Such results are achieved by updating bitstream generated from the various IPs available on ADi’s repository. Modifying the PlutoSDR bitstream provided by ADi requires first cloning their repository:
 
-<source lang="bash">git clone https://github.com/analogdevicesinc/hdl   # clone repository
-git checkout 401395cdd1980827fd1f7043ce1a10770f666c64 # select hash of current official git</source>
+```bash
+git clone https://github.com/analogdevicesinc/hdl   # clone repository
+git checkout 401395cdd1980827fd1f7043ce1a10770f666c64 # select hash of current official git
+```
 To generate the design there are two possibilities:
 
 # using the script and the <span>Makefile</span> provided in <span>design</span> directory. Such a path requires exporting the <code>ADI_HDL_DIR</code> variable to the correct repository location (see end of this section for pin mapping and bitstream generation);
@@ -42,13 +44,16 @@ To generate the design there are two possibilities:
 
 Only the latter case requires detailed instructions as given below. The file <span>system_bd.tcl</span> must be adapted, with:
 
-<pre>variable fpga_ip    $::env(OSCIMP_DIGITAL_IP)
+```tcl
+variable fpga_ip    $::env(OSCIMP_DIGITAL_IP)
 # update ip_repo with IPs present in OSCIMP_DIGITAL_IP $
 set_property  ip_repo_paths [list ${fpga_ip} ${lib_dirs}] [current_project]
-update_ip_catalog</pre>
+update_ip_catalog
+```
 included at the begining of <span>system_bd.tcl</span> to update the list of repositories known to Vivado, and
 
-<pre class="numberLines"># audio
+```tcl
+# audio
 # axi_deltaSigma needs DMA0 ack/req
 ad_ip_parameter sys_ps7 CONFIG.PCW_USE_DMA0 1
 
@@ -80,7 +85,8 @@ ad_connect sys_ps7/FCLK_CLK0 sys_ps7/DMA0_ACLK
 ad_connect sys_ps7/DMA0_REQ axi_deltaSigma/dma_req_tx
 ad_connect axi_deltaSigma/dma_ack_tx sys_ps7/DMA0_ACK
 
-ad_connect sys_rstgen/peripheral_aresetn axi_deltaSigma/DMA_REQ_TX_RSTN</pre>
+ad_connect sys_rstgen/peripheral_aresetn axi_deltaSigma/DMA_REQ_TX_RSTN
+```
 appended near the end, to add all functionalities needed for audio output.
 
 Some aspects warrant a more detailed description:
@@ -90,9 +96,11 @@ Some aspects warrant a more detailed description:
 
 Two ports (lines 6–7) were added to the design, for left and right signals, so the constraint file (<span>system_constr.xdc</span>) must be updated by adding the associated pin mapping:
 
-<pre># audio
+```
+# audio
 set_property  -dict {PACKAGE_PIN  M12  IOSTANDARD LVCMOS18} [get_ports bit_right_o]
-set_property  -dict {PACKAGE_PIN  R10  IOSTANDARD LVCMOS18} [get_ports bit_left_o]</pre>
+set_property  -dict {PACKAGE_PIN  R10  IOSTANDARD LVCMOS18} [get_ports bit_left_o]
+```
 * Pin <span>M12</span> corresponds to <span>L12N</span> (<span>PL_GPIO1</span>) in connector silkscreen (Fig. [[#connector|[connector]]]);
 * Pin <span>R10</span> corresponds to <span>L24N</span> (<span>PL_GPIO2</span>) in connector silkscreen (Fig. [[#connector|[connector]]]).
 
@@ -116,72 +124,76 @@ According to https://github.com/oscimp/plutosdr, a buildroot master must be conf
 
 Two modifications must be brought to the kernel configuration.
 
-First adding some nodes to the devicetree (<span>arch/arm/boot/dts/zynq-pluto-sdr-revb.dts</span>) is needed to add support for audio devices. An additional entry must be added to the devicetree part beginning with <code>/ {</code> and finishing with <code>};</code>
+First adding some nodes to the devicetree (<span>arch/arm/boot/dts/zynq-pluto-sdr-revb.dts</span>) is needed to add support for audio devices. An additional entry must be added to the devicetree part beginning with <span>/ {</span> and finishing with <span>};</span>
 
-<pre class="numberLines">    audio_clock: audio_clock {
-        compatible = &quot;fixed-clock&quot;;
-        #clock-cells = &lt;0&gt;;
-        clock-frequency = &lt;24576000&gt;;
+```
+audio_clock: audio_clock {
+        compatible = "fixed-clock";
+        #clock-cells = <0>;
+        clock-frequency = <24576000>;
     };
 
     codec_out: fake_codec {
-        #sound-dai-cells = &lt;0&gt;;
-        compatible = &quot;ggm,fake_codec&quot;;
-        clocks = &lt;&amp;audio_clock&gt;;
-        clock-names = &quot;mclk&quot;;
+        #sound-dai-cells = <0>;
+        compatible = "ggm,fake_codec";
+        clocks = <&audio_clock>;
+        clock-names = "mclk";
 
-        status = &quot;okay&quot;;
+        status = "okay";
     };
 
     axi_deltaSigma_0: axi-deltaSigma@43c00000 {
-        #sound-dai-cells = &lt;0&gt;;
-        compatible = &quot;ggm,axi-deltaSigma&quot;;
-        reg = &lt;0x43c00000 0x1000&gt;;
-        dmas = &lt;&amp;dmac_s 0&gt;;
-        dma-names = &quot;tx&quot;;
-        clocks = &lt;&amp;clkc 15&gt;, &lt;&amp;audio_clock&gt;;
-        clock-names = &quot;axi&quot;, &quot;ref&quot;;
+        #sound-dai-cells = <0>;
+        compatible = "ggm,axi-deltaSigma";
+        reg = <0x43c00000 0x1000>;
+        dmas = <&dmac_s 0>;
+        dma-names = "tx";
+        clocks = <&clkc 15>, <&audio_clock>;
+        clock-names = "axi", "ref";
     };
 
     pluto_sound {
-        compatible = &quot;simple-audio-card&quot;;
-        simple-audio-card,name = &quot;PlutoSDR PWM&quot;;
-        simple-audio-card,widgets = &quot;Line&quot;, &quot;Line Out&quot;;
+        compatible = "simple-audio-card";
+        simple-audio-card,name = "PlutoSDR PWM";
+        simple-audio-card,widgets = "Line", "Line Out";
         simple-audio-card,routing = 
-            &quot;Line Out&quot;, &quot;LOUT&quot;,
-            &quot;Line Out&quot;, &quot;ROUT&quot;;
+            "Line Out", "LOUT",
+            "Line Out", "ROUT";
 
         simple-audio-card,dai-link@0 {
-            format = &quot;i2s&quot;;
+            format = "i2s";
             cpu {
-                sound-dai = &lt;&amp;axi_deltaSigma_0&gt;;
+                sound-dai = <&axi_deltaSigma_0>;
                 frame-master;
                 bitclock-master;
             };
             codec {
-                sound-dai = &lt;&amp;codec_out&gt;;
+                sound-dai = <&codec_out>;
             };
         };
-    };</pre>
+    };
+```
 Again, some details must be provided. According to devicetree rules, the <span> .dts</span> must be a description as close as possible to reality. Hence, the reference clock frequency is provided by a clock driver (<span>fixed-clock</span>). The node <span>pluto_sound</span> is used to connect the <span>cpu</span> part (our IP) and the <span>codec</span> representing the peripheral that converts the numeric format, provided by CPU, to an analog signal. In the case of the demonstration given later, a fake driver will be used only because the codec is mandatory.
 
 The second modification focuses on the Linux kernel configuration (<span>make linux-menuconfig</span>) to add audio support and PL330 DMA engine used by the audio controller, which are not not enabled by default:
 
 
-<pre>Device Drivers --&gt;
-    &lt;*&gt;Sound card support --&gt;
-        &lt;*&gt;   Advanced Linux Sound Architecture --&gt;
+```
+Device Drivers -->
+    <*>Sound card support -->
+        <*>   Advanced Linux Sound Architecture -->
         [...]
         [ ]   ARM sound devices
         [ ]   SPI sound devices
         [ ]   USB sound devices  ----
-        &lt;*&gt;   ALSA for SoC audio support  ---&gt; 
-            &lt;*&gt;   Audio support for Analog Devices reference designs
-            &lt;*&gt;     AXI-I2S support
-            &lt;*&gt;   ASoC Simple sound card support
-    [*] DMA Engine support  ---&gt;
+        <*>   ALSA for SoC audio support  ---> 
+            <*>   Audio support for Analog Devices reference designs
+            <*>     AXI-I2S support
+            <*>   ASoC Simple sound card support
+    [*] DMA Engine support  --->
         [...]
-        &lt;*&gt;   DMA API Driver for PL330</pre>
+        <*>   DMA API Driver for PL330
+```
 (Analog Devices devices support is only to have access to the PCM DMA engine).
 
 After having modified the <span>dts</span> and the kernel configuration, <span>make linux</span> in the Buildroot root directory will compile a new kernel image as well as device tree binary <span>.dtb</span> file including the new functionalities.
@@ -203,8 +215,8 @@ A more complex and representative demonstration relies on fetching a radiofreque
 == C++ call to GNU Radio functions ==
 
 Python induces a huge footprint on the size of the binary image loaded as RAMdisk. Avoiding Python while accessing GNU Radio functionalities is achieved by calling such functions from C++. As an example of the source to sound card example, the following program allows for generating the continuous tone without requiring Python on the PS.
-
-<source lang="c++">#include <iostream>
+```c++
+#include <iostream>
 #include <gnuradio/top_block.h>
 #include <gnuradio/blocks/file_source.h>
 #include <gnuradio/blocks/throttle.h>
@@ -231,4 +243,5 @@ int main(void)
  top_block->stop();
  top_block->wait();
  return EXIT_SUCCESS;
-}</source>
+}
+```
