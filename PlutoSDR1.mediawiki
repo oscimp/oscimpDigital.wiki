@@ -19,7 +19,7 @@ Since no hardware codec is available on the PlutoSDR, we consider using two GPIO
 From a hardware perspective, two GPIOs will be toggled by the PL to generate PWM signals. The PWM to DAC conversion is taken care of by a RC low pass filter bridge connected to each GPIO output as shown in Fig. [[#rf_filter|[rf_filter]]]. The resulting voltage can be directly fed to headphones.
 
 <span id="rf_filter" label="rf_filter">
-<img src="https://github.com/oscimp/oscimpDigital/blob/master/doc/tutorials/plutosdr/99-gnuradio-audio/figures/RC_filter.jpg" ></span>
+<img src="https://github.com/oscimp/oscimpDigital/blob/master/doc/tutorials/plutosdr/99-gnuradio-audio/figures/RC_filter.jpg" >
 
 RC filter with a cutoff frequency of 10.26kHz for converting the \Sigma\Delta output to a smooth audiofrequency signal driving the headphones.
 
@@ -204,13 +204,15 @@ After having modified the <span>dts</span> and the kernel configuration, <span>m
 
 The first demonstration of the proper operation of the sound system embedded on the Pluto SDR relies on a basic sine wave emission on both left and right channels. Using GNU Radio, a <span>signal source</span> configured to generate a sine wave at 1 kHz is connected to an <span> audio sink</span> (Fig. [[#signal_to_audio|[signal_to_audio]]], top). The result, displayed on an oscilloscope (Fig. [[#signal_to_audio|[signal_to_audio]]], bottom) exhibits the proper operation of the processing chain and hence the compatibility of the sound source embedded in the PL with the Linux ALSA framework.
 
-[[File:./figures/pluto_embedded_signal_to_audio|fig:]] [[File:./figures/signal_to_audio|fig:]]
-
-<span id="signal_to_audio" label="signal_to_audio">[signal_to_audio]</span>
+<span id="signal_to_audio" label="signal_to_audio">
+<img src="https://github.com/oscimp/oscimpDigital/blob/master/doc/tutorials/plutosdr/99-gnuradio-audio/figures/pluto_embedded_signal_to_audio.png" >
 
 A more complex and representative demonstration relies on fetching a radiofrequency datastream from the AD9363 radiofrequency frontend, transfer the I and Q coefficients through the PL to the PS, feed the PlutoSDR acquisition block to provide the data collected at a FM broadcast channel to the WBFM block after low pass filtering and decimating, and sending the resulting sound signal to the Audio Sink block as demonstrated earlier (Fig. [[#FM|[FM]]]).
 
-[[File:./figures/pluto_embedded_audio|frame|none|alt=|caption FM broadcast radio signal demodulation on the PlutoSDR PS and playing the resulting audio signal on the embedded sound card.<span label="FM"></span>]]
+<span label="FM">
+<img src="https://github.com/oscimp/oscimpDigital/blob/master/doc/tutorials/plutosdr/99-gnuradio-audio/figures/pluto_embedded_audio.png">
+
+FM broadcast radio signal demodulation on the PlutoSDR PS and playing the resulting audio signal on the embedded sound card.
 
 == C++ call to GNU Radio functions ==
 
