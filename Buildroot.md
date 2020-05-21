@@ -2,26 +2,27 @@
 
 [buildroot](http://www.buildroot.org) has two goals:
 - building a full operating system for a target with a different architecture (ARM in the context of *oscimpDigital*);
-- building a toolchain to allows user to
+- building a toolchain to allow users to
   [cross-compile](https://en.wikipedia.org/wiki/Cross_compiler) applications for the
   targeted hardware
 
-In a focus of *oscimpDigital* ecosystem, targets are based on ARM processor
-(*Zynq* or *SocFPGA*), so, this tool is mandatory to have the operating system, building
-driver and library, and project user applications.
+In the context of *oscimpDigital* ecosystem, targets are based on ARM processors
+(*Zynq* or *SocFPGA*) while the host computer on which the user is working is most commonly running an AMD64 compatible processor: Buildroot is needed to cross-compile the operating system, for building the OscimpDigital
+drivers and libraries, and user applications. It will be assumed that the host computer is running a flavour of the Linux-based operating system.
 
 ## How-to use it
 
-Depending on the target board an additional repository must be cloned. This
-repository act as a plugin for buildroot, to mainly providing boards default
+Buildroot supports a basic set of boards which does not include the Redpitaya. To add
+support for a target board that is not officially supported, an additional repository must be cloned. This
+repository acts as a plugin for buildroot, providing a default
 configuration, known to work with *oscimpDigital*. This type of plugin is called
 [BR2_EXTERNAL](https://buildroot.org/downloads/manual/manual.html#outside-br-custom)
 
 ### Prerequisites
 
-*buildroot* has requirement (tools and libraries). These ones must be installed in development station.
-To avoid dupplicate documentation and an out-of-date list, see
-[requirement](https://buildroot.org/downloads/manual/manual.html#requirement)
+*buildroot* has requirement (tools and libraries). They must be installed on the host development computer.
+To avoid duplicate documentation and an out-of-date list, see
+[requirement](https://buildroot.org/downloads/manual/manual.html#requirement) in the Buildroot documentation.
 
 ### Download buildroot archive
 You need to download the buildroot tarball:
@@ -33,25 +34,26 @@ Currently YYYY.MM.R is 2019.05.1.
 
 ### Clone extension repository
 
-For redpitaya 14 & 16:
+For redpitaya 14 & 16 bits:
 ```bash
-$ git clone https://github.com/trabucayre/redpitaya
+git clone https://github.com/trabucayre/redpitaya
 ```
 
 For zedboard, zc706, de0nanoSoc:
 ```bash
-$ git clone https://github.com/trabucayre/buildroot_external
+git clone https://github.com/trabucayre/buildroot_external
 ```
 
 ### Configure environment
 
-To add the support you need to source **sourceme.ggm** file to add **BR2_EXTERNAL** to
-your env (it's possible to add <code>export
+To add support for the new board through the **BR2_EXTERNAL** mechanism, 
+the **sourceme.ggm** configuration file must be loaded (``source``) to define variables.
+This procedure can be automated by adding <code>export
 BR2_EXTERNAL=/somewhere/theRepo</code> in *.bashrc*).
 
-Now, in buildroot directory:
+Now, in the buildroot directory, configure buildroot using:
 
-You can use for 14-bit Redpitaya
+for 14-bit Redpitaya
 ```bash
 make redpitaya_defconfig
 ```
@@ -71,53 +73,52 @@ for de0nanoSoc
 ```bash
 make de0nanosoc_defconfig
 ```
-to configure buildroot
 
 ### Change default configuration / add additional packages
 
-All libraries, tools and applications in *buildroot* are called package.
+All libraries, tools and applications in *buildroot* are called packages.
 
-It's possible to modify default configuration to select packages to add in the *firmware* of the board.
-This is done by using command:
+The default configuration can be modified by adding packages which will be found in the *firmware* of the board.
+This is achieved by using the command:
 ```bash
 make menuconfig
 ```
-- **up** and **down** are used to select option and move in menu;
+- **up** and **down** are used to select option and move in menus;
 - **enter** is used to open a submenu;
 - **space** to enable/disable a package
 - **esc** to go out from a submenu or go back in the terminal.
 
 ### build all
-Now, with default, or modified, configuration, next step is to build everything
-(cross-compiler, u-boot, linux and filesystem):
+Now, with default, or modified, configuration, the next step is to build everything
+(cross-compiler, bootloader u-boot, operating system kernel Linux and filesystem including
+applications and libraries):
 ```bash
 make
 ```
 
 ### flash the SD card
-After build finished an **sdcard.img** is generated in *output/images*
+After build is completed, an **sdcard.img** is generated in *output/images*
 directory.
 
-It's time to flash your SD card with this disk image by using:
+This dsk image is flashed on a micro-SD card by using:
 ```bash
 sudo dd if=output/images/sdcard.img of=/dev/yourSdCard bs=4M
 ```
 where **/dev/yourSdCard** is usually **/dev/sdb** or **/dev/mmcblk0**
 
 <span style="color:red">**NOTE:
-This step will destroy all current content of /dev/xxx. So, big care must be
-taken about this. dmesg will help you to verify the name of your SD
-card**</span>
+This step will destroy all current content of /dev/xxx. So, great care must be
+taken about this. dmesg will help check the name of the SD card interface.**</span>
 
 Tweaks
 ------
 
 ### IP address
-By default, all boards are configured with IP address 192.168.0.10, to change this value
-*/etc/network/interfaces* must be updated. This file is located in the second
+By default, all boards are configured with IP address 192.168.0.10. This value can
+be changed by updating */etc/network/interfaces*. This file is located in the second
 partition of the SD card;
 
-default configuration is:
+The default configuration is:
 ```
 auto eth0
 iface eth0 inet static
@@ -129,7 +130,7 @@ iface eth0 inet static
 
 ```
 
-For example, if you want to use 192.168.10.x network:
+For example, if the 192.168.10.x network is to be used:
 ```
 auto eth0
 iface eth0 inet static
@@ -142,15 +143,16 @@ iface eth0 inet static
 
 ### MAC address (*Redpitaya only*)
 
-ethernet MAC address is generates ramdomly (in fact it's always the same). If
-you have more than one *redpitaya* and you want to use an DHCP server to set the IP,
-the next line
+ethernet MAC address is generates ramdomly (in fact it appears to be always the same). If
+more than one *redpitaya* is to be used and if dynamic IP address allocation is used from
+a DHCP server, the following line
 ```
 ethaddr=xx:xx:xx:xx
 ```
-has to be added in the **uEnv.txt** file, located in the first SD-card partition.
+has to be added in the **uEnv.txt** file, located in the first SD-card partition (accessed from the
+Redpitaya <code>/mnt</code> directory after using <code>mount /dev/mmcblk0p1 /mnt</code>).
 
-**Note: a sticker with the Official MAC address is glued in the *redpitaya*
+**Note: a sticker with the Official MAC address is glued on the *redpitaya*
 ethernet connector.**
 
 ## Refs
