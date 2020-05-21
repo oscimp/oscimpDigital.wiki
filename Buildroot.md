@@ -100,7 +100,7 @@ make
 After build is completed, an **sdcard.img** is generated in *output/images*
 directory.
 
-This dsk image is flashed on a micro-SD card by using:
+This disk image is flashed on a micro-SD card by using:
 ```bash
 sudo dd if=output/images/sdcard.img of=/dev/yourSdCard bs=4M
 ```
