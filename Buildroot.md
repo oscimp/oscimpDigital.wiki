@@ -12,8 +12,18 @@ drivers and libraries, and user applications. It will be assumed that the host c
 
 ## Structure
 
-![brStruct](http://kmf2.trabucayre.com/br_struct.svg)
+Buildroot structure with an additional BR2_EXTERNAL repository used to extends package list and/or boards configuration.
+![brStruct](http://kmf2.trabucayre.com/br_struct.png)
 
+Buildroot structure is always the same with:
+- **configs**: directory where defaults boards configuration are stored
+- **package**: this directory contains many subdirectories with recipes to build libraries or applications
+- **dl**: location where downloaded archives are stored
+- **board**: contain a subtree with files, patches and documentation about boards
+- **output**: this subtree is populate by buildroot with some important directories:
+  - **host**: everything mandatory to cross-compile (cross-compiler, libraries, tools used in build-time)  - **target**: directory where final binaries are installed, used to generate disk image
+  - **images**: final resulting files, with the most important (in red): sdcard.img. This file will be used to flash the SD-card
+  - **build**: buildroot working directory for cross-compile step
 ## How-to use it
 
 Buildroot supports a basic set of boards which does not include the Redpitaya. To add
