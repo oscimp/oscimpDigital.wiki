@@ -10,6 +10,10 @@ In the context of *oscimpDigital* ecosystem, targets are based on ARM processors
 (*Zynq* or *SocFPGA*) while the host computer on which the user is working is most commonly running an AMD64 compatible processor: Buildroot is needed to cross-compile the operating system, for building the OscimpDigital
 drivers and libraries, and user applications. It will be assumed that the host computer is running a flavour of the Linux-based operating system.
 
+## Structure
+
+![brStruct](http://kmf2.trabucayre.com/br_struct.svg)
+
 ## How-to use it
 
 Buildroot supports a basic set of boards which does not include the Redpitaya. To add
