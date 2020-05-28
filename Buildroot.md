@@ -25,6 +25,9 @@ Buildroot structure is always the same with:
   - **host**: everything mandatory to cross-compile (cross-compiler, libraries, tools used in build-time)  - **target**: directory where final binaries are installed, used to generate disk image
   - **images**: final resulting files, with the most important (in red): sdcard.img. This file will be used to flash the SD-card
   - **build**: buildroot working directory for cross-compile step
+
+The right part of the figure show an extension, with a similar structure. See below for more details.
+
 ## How-to use it
 
 Buildroot supports a basic set of boards which does not include the Redpitaya. To add
