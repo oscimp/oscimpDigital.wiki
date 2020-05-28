@@ -13,6 +13,7 @@ drivers and libraries, and user applications. It will be assumed that the host c
 ## Structure
 
 Buildroot structure with an additional BR2_EXTERNAL repository used to extends package list and/or boards configuration.
+
 ![brStruct](http://kmf2.trabucayre.com/br_struct.png)
 
 Buildroot structure is always the same with:
