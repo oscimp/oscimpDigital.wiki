@@ -131,6 +131,27 @@ taken about this. dmesg will help check the name of the SD card interface.**</sp
 Tweaks
 ------
 
+### Password
+
+By default, user is **root**, password **root**
+
+#### Change using buildroot
+
+It's possible to change password using ```make menuconfig```
+
+```
+System configuration -->
+  (root) Root password
+```
+
+### Change at runtime
+
+after logging in:
+```bash
+passwd
+```
+and follow instructions
+
 ### IP address
 By default, all boards are configured with IP address 192.168.0.10. This value can
 be changed by updating */etc/network/interfaces*. This file is located in the second
