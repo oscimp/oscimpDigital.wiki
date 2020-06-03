@@ -131,5 +131,5 @@ This command will build all drivers and install them in directory called *module
 
 ## module_generator
 
-*module_generator* is a tool used to fill the CPU part of a project (see [gettingStarted](axi2led) for example). This tools is available in oscimpDigital/app/tools/module_generator,
-see [README](https://github.com/oscimp/app/blob/5efdc4da2ca1bf6bfd02ab6dbf13440dc5dc268b/tools/module_generator/README.md) for details on howto build them.
+*module_generator* is a tool used to fill the CPU part of a project (see [gettingStarted](axi2led) for example). This tool is available in oscimpDigital/app/tools/module_generator,
+see [README](https://github.com/oscimp/app/blob/5efdc4da2ca1bf6bfd02ab6dbf13440dc5dc268b/tools/module_generator/README.md) for details on how to build them.
