@@ -2,26 +2,26 @@
 
 ### Buildroot
 
-Using a Zynq or an SoCFGPA mean to deal with the FPGA part, but also with the CPU part.
-This why, before configuring *oscimpDigital* Environment, it's mandatory to prepare the operating system for the targeted board, 
-and a [cross-compiler](https://en.wikipedia.org/wiki/Cross_compiler) used to build driver, library and userspace application. See [buildroot](buildroot) page for more informations about this topic.
+Using a Zynq or an SoCFGPA means dealing with the FPGA part, but also with the CPU part.
+This why, before configuring the *oscimpDigital* environment, preparing the operating system for the targeted board is mandatory, including by providing a [cross-compiler](https://en.wikipedia.org/wiki/Cross_compiler) 
+to build drivers, libraries and userspace applications. See the [buildroot](buildroot) page for detailed information about this topic.
 
 ### Prepare development station
 
-Terminal access to the board may be done through serial port or by ssh:
+Terminal (command line interface) access to the board is achieved through a serial port or by ssh:
 - for the first case a tool like *minicom*, *screen* or *kermit* must be
   installed
 - for the second case *openssh* must be installed
 
-The default way to access bistream, applications and drivers is through an NFS
-shared directory. First *nfs-kernel-server* must be installed in the host
-computer and */etc/exports* must be configured with something like
+The default way to access bistreams, applications and drivers is through a NFS (Network File System)
+shared directory. First *nfs-kernel-server* must be installed on the host
+computer whose */etc/exports* must be configured with something like
 ```bash
 /nfs/yourboardname *(rw,no_root_squash,sync,no_subtree_check)
 ```
 ## Download
 
-To download this repository and submodules in one command, you need to use
+Downloading this repository and submodules in one command is achieved with
 ```bash
 git clone --recursive https://github.com/oscimp/oscimpDigital.git
 ```
@@ -37,15 +37,15 @@ to 1/ clone oscimpDigital and 2/ add submodule contents.
 
 ## Update
 
-To update repositories you need to use
+To update repositories, run the following commands
 ```bash
 git pull
 git submodule update
 ```
 
-## Configure environnement
+## Configure environment
 
-All required informations are provided by sample.sh.sample. This file take all used env variable and need to be fixed according to your environment
+All environment variable information is provided by the sample.sh.sample bash script. This file provides all used env variables and needs to be tuned according to the local setup
 
 ```bash
 # define the board being used. Must be adapted to either:
@@ -83,54 +83,53 @@ export LANG=en_US.UTF-8
 #     remove comment and execute as root locale-gen
 ```
 
-Most important informations are:
-* **BOARD_NAME** used to determine target board and adapt behavior
-* **BR_DIR** this variable provides link to the buildroot. Mandatory to build drivers, library and userspace applications
+Most important information are:
+* **BOARD_NAME** used to determine target board and adapt behavior of Makefiles
+* **BR_DIR** variable provides link to the buildroot directory. Mandatory to build drivers, library and userspace applications.
 
-
-Some others are less important but must described:
+Additional variables are less important but must defined:
 * **NFS_DIR**: a solution to share bitstream and binaries, is to use [NFS (Network File System](https://en.wikipedia.org/wiki/Network_File_System).
-By using this it's possible to share a directory located in your development station, this directory (and subdirectories) will be available from your target platform.
+By using this variable, a directory located on the host system (personal computer) will be shared with the target (embedded) board. This directory (and subdirectories) will be available from your target platform.
 
 
 ## library
 
-Why a correctly configured settingsxxx.sh, and after
+Once a properly configured settingsxxx.sh is available, and after
 
 ```bash
 source /somewhere/oscimpDigital/settingsxxx.sh
 ```
 
-Go to subdirectory lib to build them with just
+go to the lib subdirectory to build all projets with
 ```bash
 make
 ```
 
 This directory now contains two files, the first with **.so** extension, the second with a **.a** extension
 
-There are two solution to install/reinstall library:
+There are two solution to install/reinstall libraries:
 1. before SD card flash
 ```bash
 make install
 ```
-This need, in buildroot root directory to re-use `make` to update the *sdcard.img*
+This requires, in the buildroot root directory, to re-run `make` to update the *sdcard.img*
 2. in runtime
 ```bash
 make install_ssh
 ```
-This solution needs to have IP configured, and ask for root password (usually **root**).
+This solution requires to have IP configured, and will ask for a root password on the target board (usually **root**).
 
 ## drivers
 
-As for library you need to have all required shell variables.
+As for libraries, you need to have all required shell variables.
 
-Go to fpga_driver directory and do:
+Go to fpga_driver directory and execute:
 ```bash
 make install
 ```
-This command will build all drivers and install them in directory called *modules* bellow the directory pointed by `$OSCIMP_DIGITAL_NFS/$BOARD_NAME`.
+This command will build all drivers and install them in directory called *modules* bellow the directory defined by `$OSCIMP_DIGITAL_NFS/$BOARD_NAME`.
 
 ## module_generator
 
-*module_generator* is a tool used to populate the CPU part of a project (see [gettingStarted](axi2led) for an example). This tools is available in oscimpDigital/app/tools/module_generator,
+*module_generator* is a tool used to fill the CPU part of a project (see [gettingStarted](axi2led) for example). This tools is available in oscimpDigital/app/tools/module_generator,
 see [README](https://github.com/oscimp/app/blob/5efdc4da2ca1bf6bfd02ab6dbf13440dc5dc268b/tools/module_generator/README.md) for details on howto build them.
