@@ -1,1 +1,1 @@
-Documentation of the various demonstrations of the OscimpDigital framwework
+Documentation of how to setup the host computer for running OscimpDigita. Before compiling the OscimpDigital folder content (lib for generating ARM libraries and tools for generating the tools running on the host) one must make sure a properly installed Buildroot environment is available. See the documents accessible from the menu on the right of this page for the various information describing the installation of Buildroot and the BR2_EXTERNAL additional board and package supporting the Redpitaya.
