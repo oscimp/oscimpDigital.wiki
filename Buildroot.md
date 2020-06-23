@@ -10,6 +10,8 @@ In the context of *oscimpDigital* ecosystem, targets are based on ARM processors
 (*Zynq* or *SocFPGA*) while the host computer on which the user is working is most commonly running an AMD64 compatible processor: Buildroot is needed to cross-compile the operating system, for building the OscimpDigital
 drivers and libraries, and user applications. It will be assumed that the host computer is running a flavour of the Linux-based operating system.
 
+Full Buildroot compilation will take anything from half an hour to several hours depending on internet connection and computer speed, and will require about 8 GB of disk space for a basic setup.
+
 ## Structure
 
 Buildroot structure with an additional BR2_EXTERNAL repository used to extends package list and/or boards configuration.
@@ -43,14 +45,17 @@ To avoid duplicate documentation and an out-of-date list, see
 [requirement](https://buildroot.org/downloads/manual/manual.html#requirement) in the Buildroot documentation.
 
 ### Download buildroot archive
-You need to download the buildroot tarball:
+Get the lastest version of buildroot compatible:
 ```bash
 wget https://buildroot.org/downloads/buildroot-YYYY.MM.R.tar.gz
+tar -xf buildroot-YYYY.MM.R.tar.gz
 ```
 
 Currently YYYY.MM.R is 2019.05.1.
 
-### Clone extension repository
+### Prepare board support for buildroot
+
+Clone extension repository, depending on the targeted board.
 
 For redpitaya 14 & 16 bits:
 ```bash
@@ -61,15 +66,22 @@ For zedboard, zc706, de0nanoSoc:
 ```bash
 git clone https://github.com/trabucayre/buildroot_external
 ```
+For the Redpitayas, check the network configuration in the `redpitaya/boards/redpitaya/overlay/etc/network/interfaces` file.
+[Trabucayre's readme](https://github.com/trabucayre/redpitaya/blob/master/README.md#ip-address) contains examples for static interface configurations.
 
-### Configure environment
+### Environment configuration
 
 To add support for the new board through the **BR2_EXTERNAL** mechanism, 
 the **sourceme.ggm** configuration file must be loaded (``source``) to define variables.
 This procedure can be automated by adding <code>export
 BR2_EXTERNAL=/somewhere/theRepo</code> in *.bashrc*).
 
-Now, in the buildroot directory, configure buildroot using:
+Now, in the buildroot directory reached with
+
+```bash
+cd buildroot-YYYY.MM.R
+```
+configure buildroot using:
 
 for 14-bit Redpitaya
 ```bash
@@ -106,13 +118,29 @@ make menuconfig
 - **space** to enable/disable a package
 - **esc** to go out from a submenu or go back in the terminal.
 
+For example, for using Python and the associated web server Remi, the following packages
+are added:
+
+python3: `Target packages -> Interpreter languages and scripting  ->[*] python3`
+
+python3-lxml: `Target packages -> Interpreter languages and scripting  -> External python modules  -> [*] python-lxml`
+
+python-pyzmq: `Target packages -> Interpreter languages and scripting  -> External python modules  -> [*] python-pyzmq`
+
+python-remi: `Target packages -> Interpreter languages and scripting  -> External python modules  -> [*] python-remi`
+
 ### build all
+
 Now, with default, or modified, configuration, the next step is to build everything
 (cross-compiler, bootloader u-boot, operating system kernel Linux and filesystem including
-applications and libraries):
+applications and libraries).
+
+**WARNING** this command can take several hours according to your internet connection
+
 ```bash
 make
 ```
+The result of the compilation is an image of the sdcard created in `output/images/sdcard.img`.
 
 ### flash the SD card
 After build is completed, an **sdcard.img** is generated in *output/images*
