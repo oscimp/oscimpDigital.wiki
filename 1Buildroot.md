@@ -32,7 +32,7 @@ The right part of the figure show an extension, with a similar structure. See be
 
 ## How-to use it
 
-Buildroot supports a basic set of boards which does not include the Redpitaya. To add
+Buildroot supports a basic set of boards which does not include the Red Pitaya. To add
 support for a target board that is not officially supported, an additional repository must be cloned. This
 repository acts as a plugin for buildroot, providing a default
 configuration, known to work with *oscimpDigital*. This type of plugin is called
@@ -170,6 +170,15 @@ where **/dev/yourSdCard** is usually **/dev/sdb** or **/dev/mmcblk0**
 
 Once the image has been transferred, insert the sdcard on the target board (e.g. Redpitaya) and power on.
 The green LED should be on, and the red LED will blink.
+
+Once the target board (e.g. Red Pitaya) has booted, connect from the host computer through ssh:
+```
+ssh root@192.168.0.10
+```
+or by USB (com connector on Red Pitaya)
+```
+minicom -D /dev/ttyUSB0
+```
 
 Tweaks
 ------
