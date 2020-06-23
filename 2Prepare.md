@@ -114,45 +114,42 @@ source oscimpDigital/settings.sh
 
 ## library
 
-Once a properly configured settingsxxx.sh is available, and after
-
+Libraries must be compiled once after cloning the repository or updating the local copy:
+go to the lib subdirectory to build libraries with
 ```bash
-source /somewhere/oscimpDigital/settingsxxx.sh
-```
-
-go to the lib subdirectory to build all projets with
-```bash
+cd lib
 make
 ```
 
-This directory now contains two files, the first with **.so** extension, the second with a **.a** extension
+This directory now contains two files, the one with `.so` extension, the other with a `.a` extension
 
-There are two solution to install/reinstall libraries:
+There are two solutions to install/reinstall libraries:
 1. before SD card flash
 ```bash
 make install
 ```
-This requires, in the buildroot root directory, to re-run `make` to update the *sdcard.img*
+This requires, in the buildroot root directory, to re-run `make` to update the `sdcard.img`
 2. in runtime
 ```bash
 make install_ssh
 ```
-This solution requires to have IP configured, and will ask for a root password on the target board (usually **root**).
+This solution requires to have IP configured, and will ask for a root password on the target board (usually `root`).
 
 ## drivers
 
 As for libraries, you need to have all required shell variables.
 
-Go to fpga_driver directory and execute:
+Go to `linux_driver` directory and execute:
 ```bash
+cd linux_driver
 make install
 ```
-This command will build all drivers and install them in directory called *modules* bellow the directory defined by `$OSCIMP_DIGITAL_NFS/$BOARD_NAME`.
+This command will build all drivers and install them in directory called `modules` below the directory defined by `$OSCIMP_DIGITAL_NFS/$BOARD_NAME`.
 
 ## module_generator
 
-*module_generator* is a tool used to fill the CPU part of a project (see [gettingStarted](axi2led) for example). This tool is available in oscimpDigital/app/tools/module_generator,
-see [README](https://github.com/oscimp/app/blob/5efdc4da2ca1bf6bfd02ab6dbf13440dc5dc268b/tools/module_generator/README.md) for details on how to build them.
+`module_generator` is a tool used to fill the CPU part of a project (see [gettingStarted](axi2led) for example). This tool is available in oscimpDigital/app/tools/module_generator,
+see [README](https://github.com/oscimp/app/blob/5efdc4da2ca1bf6bfd02ab6dbf13440dc5dc268b/tools/module_generator/README.md) for details on how to build it. The program `module_generator` does require dedicated libraries so please have a detailed look at its install instructions and dependencies.
 
 ### Finalize the configuration of the host computer
 
