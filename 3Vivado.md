@@ -22,11 +22,11 @@ chmod +x Xilinx_Unified_2019.2_1106_2127_Lin64.bin
 ./Xilinx_Unified_2019.2_1106_2127_Lin64.bin
 ```
 
-![Vivado installation](https://github.com/oscimp/oscimpDigital/tree/master/doc/install_vivado.png)
+![Vivado installation](https://raw.githubusercontent.com/oscimpDigital/master/doc/install_vivado.png)
 
-![Vivado WebPack installation](https://github.com/oscimp/oscimpDigital/tree/master/doc/install_vivado_webpack.png)
+![Vivado WebPack installation](https://raw.githubusercontent.com/oscimpDigital/master/doc/install_vivado_webpack.png)
 
-![Bootgen installation](https://github.com/oscimp/oscimpDigital/tree/master/doc/install_bootgen.png)
+![Bootgen installation](https://raw.githubusercontent.com/oscimp/oscimpDigital/master/doc/install_bootgen.png)
 
 Source your fresh Vivado install
 
