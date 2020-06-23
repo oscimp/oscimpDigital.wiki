@@ -3,30 +3,16 @@
 ### Buildroot
 
 Using a Zynq or an SoCFGPA means dealing with the FPGA part, but also with the CPU part.
-This why, before configuring the *oscimpDigital* environment, preparing the operating system for the targeted board is mandatory, including by providing a [cross-compiler](https://en.wikipedia.org/wiki/Cross_compiler) 
-to build drivers, libraries and userspace applications. See the [buildroot](buildroot) page for detailed information about this topic.
+Thus, before configuring the *oscimpDigital* environment, the operating system must be configured for the targeted board, including by providing a [cross-compiler](https://en.wikipedia.org/wiki/Cross_compiler) 
+to build drivers, libraries and userspace applications. See the [buildroot](1Buildroot) page for detailed information about this topic.
 
-### Prepare development station
+## Download OscimpDigital
 
-Terminal (command line interface) access to the board is achieved through a serial port or by ssh:
-- for the first case a tool like *minicom*, *screen* or *kermit* must be
-  installed
-- for the second case *openssh* must be installed
-
-The default way to access bistreams, applications and drivers is through a NFS (Network File System)
-shared directory. First *nfs-kernel-server* must be installed on the host
-computer whose */etc/exports* must be configured with something like
-```bash
-/nfs/yourboardname *(rw,no_root_squash,sync,no_subtree_check)
-```
-## Download
-
-Downloading this repository and submodules in one command is achieved with
+Downloading this repository and its submodules in a single command is achieved with
 ```bash
 git clone --recursive https://github.com/oscimp/oscimpDigital.git
 ```
-
-Or
+which can be split in the following individual commands
 ```bash
 git clone https://github.com/oscimp/oscimpDigital.git
 cd oscimpDigital
@@ -37,7 +23,8 @@ to 1/ clone oscimpDigital and 2/ add submodule contents.
 
 ## Update
 
-To update repositories, run the following commands
+If later the repository is updated, the local copy of the repositories can be updated
+as well using the following commands
 ```bash
 git pull
 git submodule update
@@ -45,7 +32,7 @@ git submodule update
 
 ## Configure environment
 
-All environment variable information is provided by the sample.sh.sample bash script. This file provides all used env variables and needs to be tuned according to the local setup
+All environment variable information is provided by the `settings.sh.sample` bash script. This file provides all used env variables and needs to be tuned according to the local setup
 
 ```bash
 # define the board being used. Must be adapted to either:
@@ -91,6 +78,39 @@ Additional variables are less important but must defined:
 * **NFS_DIR**: a solution to share bitstream and binaries, is to use [NFS (Network File System](https://en.wikipedia.org/wiki/Network_File_System).
 By using this variable, a directory located on the host system (personal computer) will be shared with the target (embedded) board. This directory (and subdirectories) will be available from your target platform.
 
+For example for the Redpitaya STEM-125 14 board, the sample file is copied as
+`settings.sh` in the `oscimpDigital/` directory and filled with relevant information:
+
+`BOARD_NAME='redpitaya'`
+
+`BR_DIR=~/git/buildroot-2019.05.1/`
+
+resulting in the following `settings.sh` file:
+```bash
+export BOARD_NAME='redpitaya'
+export BR_DIR='~/git/buildroot-2019.05.1/'
+export IP=192.168.0.10
+export OSCIMP_DIGITAL_NFS='/nfs'
+
+OSCIMP_DIGITAL=$(cd `dirname "${BASH_SOURCE[0]}"` && pwd)
+source $OSCIMP_DIGITAL/app/setenv.sh        # defines $OSCIMP_DIGITAL_APP
+source $OSCIMP_DIGITAL/fpga_ip/setenv.sh    # defines OSCIMP_DIGITAL_IP
+source $OSCIMP_DIGITAL/lib/setenv.sh        # OSCIMP_DIGITAL_LIB
+source $OSCIMP_DIGITAL/linux_driver/setenv.sh
+
+export PATH=$PATH:$OSCIMP_DIGITAL_APP/tools/module_generator:$OSCIMP_DIGITAL_IP/tools/
+
+# /!\ locale settings for Vivado (uses '.' as separator, as opposed to the French ',')
+export LANG=en_US.UTF-8
+# /!\ check /etc/locale.gen: en_US.UTF-8 UTF-8 must be UNcommented. If it was commented:
+#     remove comment and execute as root locale-gen
+```
+
+Make sure to always source this file every time and in each terminal you want to use OscimpDigital in:
+
+```
+source oscimpDigital/settings.sh
+```
 
 ## library
 
@@ -133,3 +153,45 @@ This command will build all drivers and install them in directory called *module
 
 *module_generator* is a tool used to fill the CPU part of a project (see [gettingStarted](axi2led) for example). This tool is available in oscimpDigital/app/tools/module_generator,
 see [README](https://github.com/oscimp/app/blob/5efdc4da2ca1bf6bfd02ab6dbf13440dc5dc268b/tools/module_generator/README.md) for details on how to build them.
+
+### Finalize the configuration of the host computer
+
+Terminal (command line interface) access to the board is achieved through a serial port or by ssh:
+- for the first case a tool like *minicom*, *screen* or *kermit* must be
+  installed on the host computer
+- for the second case *openssh* must be installed on the host computer
+
+The default way to access bistreams, applications and drivers is through a NFS (Network File System)
+shared directory. First *nfs-kernel-server* must be installed on the host
+computer: as *root*,
+```
+apt install nfs-kernel-server nfs-common
+mkdir /nfs
+```
+Then */etc/exports* must be configured to allow for the `/nfs` directory to be mounted on the remote
+board with something like
+```bash
+/nfs *(rw,no_root_squash,sync,no_subtree_check)
+```
+This configuration will allow any remote computer to mount the host `/nfs`. The NFS configuration can be tailored
+to a more secure configuration with
+```
+/nfs	192.168.0.10(rw,no_root_squash,sync)
+```
+for a single target. Alternatively, a range of ip can be given acces to your nfs server with a netmask:
+```
+/nfs    192.168.0.10/255.255.255.0(rw,no_root_squash,sync)
+```
+
+On the target board, mounting the host `/nfs` directory is automated with by editing
+`/etc/fstab` and adding:
+```
+192.168.0.1:/nfs /usr/local nfs defaults,noauto,nolock 0  0
+```
+or uncommenting this line which already exists on the Redpitaya Buildroot overlay, assuming that
+the host computer IP address is 192.168.0.1. Thanks to such a configuration, mounting the NFS directory
+on the target board is achieved with
+```bash
+mount /usr/local
+```
+executed on the target board.
