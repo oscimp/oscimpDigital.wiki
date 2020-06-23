@@ -72,11 +72,14 @@ For the Redpitayas, check the network configuration in the `redpitaya/boards/red
 ### Environment configuration
 
 To add support for the new board through the **BR2_EXTERNAL** mechanism, 
-the **sourceme.ggm** configuration file must be loaded (``source``) to define variables.
+the `sourceme.ggm` configuration file must be loaded (``source``) to define variables:
+```bash
+source redpitaya/sourceme.ggm
+```
 This procedure can be automated by adding <code>export
-BR2_EXTERNAL=/somewhere/theRepo</code> in *.bashrc*).
+BR2_EXTERNAL=/somewhere/theRepo</code> in `.bashrc`).
 
-Now, in the buildroot directory reached with
+Now, in the Buildroot directory reached with
 
 ```bash
 cd buildroot-YYYY.MM.R
