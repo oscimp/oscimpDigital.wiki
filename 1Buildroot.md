@@ -149,15 +149,27 @@ The result of the compilation is an image of the sdcard created in `output/image
 After build is completed, an **sdcard.img** is generated in *output/images*
 directory.
 
+Insert a sdcard and get its dev name with:
+```
+lsblk
+```
+
+It should be like `/dev/sdX`.
+
+**WARNING** Be sure to correctly identify your sdcard. If not, you could erase your local data. Just
+to make sure you read the warning properly:
+<span style="color:red">**NOTE:
+This step will destroy all current content of /dev/xxx. So, great care must be
+taken about this. dmesg will help check the name of the SD card interface.**</span>
+
 This disk image is flashed on a micro-SD card by using:
 ```bash
 sudo dd if=output/images/sdcard.img of=/dev/yourSdCard bs=4M
 ```
 where **/dev/yourSdCard** is usually **/dev/sdb** or **/dev/mmcblk0**
 
-<span style="color:red">**NOTE:
-This step will destroy all current content of /dev/xxx. So, great care must be
-taken about this. dmesg will help check the name of the SD card interface.**</span>
+Once the image has been transferred, insert the sdcard on the target board (e.g. Redpitaya) and power on.
+The green LED should be on, and the red LED will blink.
 
 Tweaks
 ------
