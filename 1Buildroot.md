@@ -59,12 +59,12 @@ Clone extension repository, depending on the targeted board.
 
 For redpitaya 14 & 16 bits:
 ```bash
-git clone https://github.com/trabucayre/redpitaya
+git clone https://github.com/trabucayre/redpitaya.git
 ```
 
 For zedboard, zc706, de0nanoSoc:
 ```bash
-git clone https://github.com/trabucayre/buildroot_external
+git clone https://github.com/trabucayre/buildroot-external.git
 ```
 For the Redpitayas, check the network configuration in the `redpitaya/boards/redpitaya/overlay/etc/network/interfaces` file.
 [Trabucayre's readme](https://github.com/trabucayre/redpitaya/blob/master/README.md#ip-address) contains examples for static interface configurations.
