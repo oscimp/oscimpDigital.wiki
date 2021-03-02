@@ -111,7 +111,7 @@ make menuconfig
 - arrows are used to move between menus
 - **enter** is used to open a sub-menu
 - **space** is used to enable/disable a package
-- **esc** is used to exit a sub-menu or to go back in quit the `menuconfig` command.
+- **esc** is used to exit a sub-menu or to quit the `menuconfig` command.
 
 For example, if you want to use Python and the associated web server Remi, you can add the following packages :
 
@@ -123,52 +123,49 @@ python-pyzmq: `Target packages -> Interpreter languages and scripting  -> Extern
 
 python-remi: `Target packages -> Interpreter languages and scripting  -> External python modules  -> [*] python-remi`
 
-### build all
+### build buildroot
 
-Now, with default, or modified, configuration, the next step is to build everything
-(cross-compiler, bootloader u-boot, operating system kernel Linux and filesystem including
-applications and libraries).
+Now, with the default or a modified configuration, the next step is to build everything (cross-compiler, bootloader u-boot, operating system kernel Linux and filesystem including applications and libraries).
 
 **WARNING** this command can take several hours according to your internet connection
 
+Run this command in the buildroot-YYYY.MM.R directory :
 ```bash
 make
 ```
-The result of the compilation is an image of the sdcard created in `output/images/sdcard.img`.
+The result of the compilation is a disk image named `sdcard.img` created in `output/images/`.
 
 ### flash the SD card
-After build is completed, an **sdcard.img** is generated in *output/images*
-directory.
+Once the build is complete, insert in your computer the SD card you want to use as a memory for your board.
 
-Insert a sdcard and get its dev name with:
-```
-lsblk
-```
+Identify the device name of your SD card. You can run the command `lsblk -T` in your terminal (it will list all the plugged in storage devices and the different memory partitions of these devices), or you can run the command `dmesg -w` before plugging in your SD card (It will show the device name of your SD card at the moment you insert it, avoiding confusion with other plugged in devices. This method usually requires high privileges. Press Ctrl+C to end the command).
 
-It should be like `/dev/sdX`.
+The device name should be something like `sdX` if you use an USB adapter or `mmcblkN` if you use an SD port, where X is a lower case letter and N a number. 
 
-**WARNING** Be sure to correctly identify your sdcard. If not, you could erase your local data. Just
-to make sure you read the warning properly:
-<span style="color:red">**NOTE:
-This step will destroy all current content of /dev/xxx. So, great care must be
-taken about this. dmesg will help check the name of the SD card interface.**</span>
+**WARNING : The following step will destroy all the data stored in /dev/xxx, so, be sure to correctly identify the device name of the SD card**
 
-This disk image is flashed on a micro-SD card by using:
+Flash the disk image on your SD card by running this command, in the buildroot-YYYY.MM.R directory :
 ```bash
-sudo dd if=output/images/sdcard.img of=/dev/yourSdCard bs=4M
+sudo dd if=output/images/sdcard.img of=/dev/yourSdCardDeviceName bs=4M
 ```
-where **/dev/yourSdCard** is usually **/dev/sdb** or **/dev/mmcblk0**
+> examples :
 
-Once the image has been transferred, insert the sdcard on the target board (e.g. Redpitaya) and power on.
+> if the device name of the SD card is mmblk0 : `sudo dd if=output/images/sdcard.img of=/dev/mmcblk0 bs=4M`
+
+> if the device name of the SD card is sdb : `sudo dd if=output/images/sdcard.img of=/dev/sdb bs=4M`
+
+Note that the `dd` command doesn't show any output while processing. When you launch the command, just wait until it outputs the end message. Don't try to abort the program once you launched it : this could damage your SD card. See the [dd man page](https://www.man7.org/linux/man-pages/man1/dd.1.html) for more information on this command.
+
+Once the image has been written, remove the SD card from your computer and insert it in the target board (e.g. Red Pitaya) and power it on.
 The green LED should be on, and the red LED will blink.
 
-Once the target board (e.g. Red Pitaya) has booted, connect from the host computer through ssh:
+Once the target board has booted, you can either connect from the host computer through ssh :
 ```
 ssh root@192.168.0.10
 ```
-or by USB (com connector on Red Pitaya)
+or through USB (com connector on Red Pitaya) using a tool like minicom (see the "Tweaks/minicom" section below for further details on minicom configuration)
 ```
-minicom -D /dev/ttyUSB0
+minicom -D /dev/ttyUSB0concerning minicom configuration f
 ```
 
 Tweaks
@@ -178,27 +175,24 @@ Tweaks
 
 By default, user is **root**, password **root**
 
-#### Change using buildroot
+#### Change password using buildroot
 
-It's possible to change password using ```make menuconfig```
+It's possible to change password using ```make menuconfig``` before compiling buildroot on the host computer :
 
 ```
-System configuration -->
-  (root) Root password
+System configuration --> (root) Root password
 ```
 
-### Change at runtime
+#### Change password at runtime
 
-after logging in:
+After logging in to the target board, run the command:
 ```bash
 passwd
 ```
-and follow instructions
+and follow the instructions
 
 ### IP address
-By default, all boards are configured with IP address 192.168.0.10. This value can
-be changed by updating */etc/network/interfaces*. This file is located in the second
-partition of the SD card;
+By default, all boards are configured with the IP address 192.168.0.10. You can change the address by modifying the file */etc/network/interfaces*. This file is located in the second partition (labeled "rootfs") of the SD card. To get access to this file, you can insert the SD card in your host computer and modify it with a text editor, or you can modify it at runtime running `vi /etc/network/interfaces` while logged in to your board (this method will require you to restart the network service of the board OS, or to reboot the board to take into account the changes).
 
 The default configuration is:
 ```
@@ -223,19 +217,36 @@ iface eth0 inet static
     gateway 192.168.10.2
 ```
 
-### MAC address (*Redpitaya only*)
+### MAC address (*Red Pitaya only*)
 
-ethernet MAC address is generates ramdomly (in fact it appears to be always the same). If
-more than one *redpitaya* is to be used and if dynamic IP address allocation is used from
-a DHCP server, the following line
+Ethernet MAC address is generated randomly (in fact, it appears to be always the same). If
+more than one *Red Pitaya* is to be used and if a dynamic IP address allocation is used from
+a DHCP server, the following line :
 ```
 ethaddr=xx:xx:xx:xx
 ```
-has to be added in the **uEnv.txt** file, located in the first SD-card partition (accessed from the
-Redpitaya <code>/mnt</code> directory after using <code>mount /dev/mmcblk0p1 /mnt</code>).
+has to be added in the **uEnv.txt** file, located in the first SD-card partition. (To access it, you will have to mount the first partition of the SD card through command lines or through a graphical file manager).
 
-**Note: a sticker with the Official MAC address is glued on the *redpitaya*
-ethernet connector.**
+**Note: a sticker with the Official MAC address is glued on the *Red Pitaya* ethernet connector.**
+
+
+### Minicom
+
+If you want to use minicom to connect to your board through USB, you may need to tweak its configuration.
+
+First, if you don't want to be forced to get superuser privileges to use minicom, you have to ensure you are part of the `dialout` user group. Type the following command :
+```
+groups YourUserName
+```
+This command prompts all the groups of the user YourUserName. If dialout doesn't appear in the list run the following command with superuser privilege :
+```
+adduser YourUserName dialout
+```
+Now dialout should appear in the list of the `groups YourUserName` command.
+
+Then, when you use `minicom -D /dev/ttyUSB0`, you get to the main screen of minicom. Normally, you just have to press `Enter` once to launch the connection to the target board. If nothing happens, you may need to disable one option of minicom. Press `Ctrl+A` then press `O` to access the minicom configuration panel. Navigate with the arrow keys to select `Serial port setup` and press `Enter`. Make sure that `Hardware Flow Control` is set to `No`. If it is not the case, press `F` once. Then press escape two times to exit the configuration panel.
+
+Now, if you press `Enter`, you should be able to connect to your board.
 
 ## Refs
 - [buildroot manual](https://buildroot.org/downloads/manual/manual.html)
