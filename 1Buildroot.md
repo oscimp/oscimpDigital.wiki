@@ -64,38 +64,37 @@ You can find in [Trabucayre's readme](https://github.com/trabucayre/redpitaya/bl
 
 ### Environment configuration
 
-To add support for the new board through the **BR2_EXTERNAL** mechanism, 
-the `sourceme.ggm` configuration file must be loaded (``source``) to define variables:
+To add support for the new boards through the **BR2_EXTERNAL** mechanism, the `sourceme.ggm` configuration file must be loaded with the ``source`` command. This command will add to your shell a variable named  $BR2_EXTERNAL, containing the path of the br2_external plugin downloaded at the previous step. This variable will be used during the build of buildroot.
+Here is the command if you downloaded the _redpitaya_ git repository at the previous step :
 ```bash
 source redpitaya/sourceme.ggm
 ```
-This procedure can be automated by adding <code>export
-BR2_EXTERNAL=/somewhere/theRepo</code> in `.bashrc`).
+If you want the variable to be automatically loaded each time you open a new terminal console, you can add the line <code>export BR2_EXTERNAL=/path/to/the/br2_external/directory</code> (i.e : `BR2_EXTERNAL=/home/user/git/redpitaya`) in your `~/.bashrc` configuration file. If you don't do this, make sure to run the `source` command above in _the same_ terminal console that you will use to build buildroot. Else, you won't be able to use the BR2_EXTERNAL plugin.
 
-Now, in the Buildroot directory reached with
+Now, go to the Buildroot directory.
 
 ```bash
 cd buildroot-YYYY.MM.R
 ```
-configure buildroot using:
+Launch configuration of buildroot using:
 
-for 14-bit Redpitaya
+- for 14-bit Red Pitaya
 ```bash
 make redpitaya_defconfig
 ```
-for 16-bit Redpitaya
+- for 16-bit Red Pitaya
 ```bash
 make redpitaya16_defconfig
 ```
-for zedboard
+- for zedboard
 ```bash
 make zedboard_defconfig
 ```
-for zc706
+- for zc706
 ```bash
 make zc706_defconfig
 ```
-for de0nanoSoc
+- for de0nanoSoc
 ```bash
 make de0nanosoc_defconfig
 ```
@@ -105,17 +104,16 @@ make de0nanosoc_defconfig
 All libraries, tools and applications in *buildroot* are called packages.
 
 The default configuration can be modified by adding packages which will be found in the *firmware* of the board.
-This is achieved by using the command:
+This is can be done using the command :
 ```bash
 make menuconfig
 ```
-- **up** and **down** are used to select option and move in menus;
-- **enter** is used to open a submenu;
-- **space** to enable/disable a package
-- **esc** to go out from a submenu or go back in the terminal.
+- arrows are used to move between menus
+- **enter** is used to open a sub-menu
+- **space** is used to enable/disable a package
+- **esc** is used to exit a sub-menu or to go back in quit the `menuconfig` command.
 
-For example, for using Python and the associated web server Remi, the following packages
-are added:
+For example, if you want to use Python and the associated web server Remi, you can add the following packages :
 
 python3: `Target packages -> Interpreter languages and scripting  ->[*] python3`
 
