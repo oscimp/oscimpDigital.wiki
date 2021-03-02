@@ -172,6 +172,11 @@ As *root*, run :
 apt install nfs-kernel-server nfs-common
 mkdir /nfs
 ```
+To have right access to `/nfs` and subdirectories owner must be changed (as root):
+```
+chown -R $(id -u).$(id -g) /nfs
+```
+
 Then */etc/exports* must be configured to allow for the `/nfs` directory to be mounted on the remote
 board with something like
 ```bash
