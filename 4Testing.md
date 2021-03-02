@@ -54,8 +54,8 @@ make install_webserver
 
 ```
 ssh root@192.168.0.10
-mount /usr/remote
-cd /usr/remote/redpitaya/double_dds/bin
+mount /usr/local
+cd /usr/local/redpitaya/double_dds/bin
 ./double_dds_us.sh
 ./double_dds_webserver.py &
 ```
