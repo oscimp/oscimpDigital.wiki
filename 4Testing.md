@@ -42,7 +42,9 @@ int main() {
 
 ```
 
-```
+```edpitaya/double_dds/bin
+redpitaya> ./double_dds_us.sh 
+
 make
 make install
 make install_webserver
