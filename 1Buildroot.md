@@ -123,6 +123,9 @@ python-pyzmq: `Target packages -> Interpreter languages and scripting  -> Extern
 
 python-remi: `Target packages -> Interpreter languages and scripting  -> External python modules  -> [*] python-remi`
 
+You may want to install nano since vi is the default text editor and you may not know how to use it. You can find the nano package in `Target packages -> Text editor and viewers -> [*] nano`
+
+
 ### build buildroot
 
 Now, with the default or a modified configuration, the next step is to build everything (cross-compiler, bootloader u-boot, operating system kernel Linux and filesystem including applications and libraries).
