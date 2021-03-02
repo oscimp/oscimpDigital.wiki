@@ -35,12 +35,10 @@ repository acts as a plugin for buildroot, providing a default configuration kno
 
 ### Prerequisites
 
-*buildroot* has requirement (tools and libraries). They must be installed on the host development computer.
-To avoid duplicate documentation and an out-of-date list, see
-[requirement](https://buildroot.org/downloads/manual/manual.html#requirement) in the Buildroot documentation.
+*buildroot* has requirements (tools and libraries). They must be installed on the host development computer. To avoid duplicate documentation and an out-of-date list, install the mandatory packages indicated in the [Buildroot documentation](https://buildroot.org/downloads/manual/manual.html#requirement) before going any further.
 
-### Download buildroot archive
-Get the lastest version of buildroot compatible:
+### Download the buildroot archive
+Get the latest version of buildroot compatible. You can either download the last tarball [here](https://buildroot.org/downloads) or type the following command in a terminal :
 ```bash
 wget https://buildroot.org/downloads/buildroot-YYYY.MM.R.tar.gz
 tar -xf buildroot-YYYY.MM.R.tar.gz
@@ -50,9 +48,9 @@ Currently (March 1, 2021) YYYY.MM.R is 2020.11.1.
 
 ### Prepare board support for buildroot
 
-Clone extension repository, depending on the targeted board.
+Clone the extension repository, depending on the targeted board.
 
-For redpitaya 14 & 16 bits:
+For Red Pitaya 14 & 16 bits:
 ```bash
 git clone https://github.com/trabucayre/redpitaya.git
 ```
@@ -61,8 +59,8 @@ For zedboard, zc706, de0nanoSoc:
 ```bash
 git clone https://github.com/trabucayre/buildroot-external.git
 ```
-For the Redpitayas, check the network configuration in the `redpitaya/boards/redpitaya/overlay/etc/network/interfaces` file.
-[Trabucayre's readme](https://github.com/trabucayre/redpitaya/blob/master/README.md#ip-address) contains examples for static interface configurations.
+For the Red Pitaya, the default network configuration file is located here : `redpitaya/board/redpitaya/overlay/etc/network/interfaces`. This file is used to configure the network of your board on first boot. It assigns it the static ip address 192.168.0.10. You may want to modify it if you want to access your board through ssh on first boot, if you use multiple Red Pitayas, or if the ip address 192.168.0.10 is already used in your network.
+You can find in [Trabucayre's readme](https://github.com/trabucayre/redpitaya/blob/master/README.md#ip-address) examples of static interfaces configurations.
 
 ### Environment configuration
 
