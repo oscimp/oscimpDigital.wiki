@@ -2,41 +2,36 @@
 
 [buildroot](http://www.buildroot.org) has two goals:
 - building a full operating system for a target with a different architecture (ARM in the context of *oscimpDigital*);
-- building a toolchain to allow users to
-  [cross-compile](https://en.wikipedia.org/wiki/Cross_compiler) applications for the
-  targeted hardware
+- building a toolchain to allow users to [cross-compile](https://en.wikipedia.org/wiki/Cross_compiler) applications for the targeted hardware
 
-In the context of *oscimpDigital* ecosystem, targets are based on ARM processors
-(*Zynq* or *SocFPGA*) while the host computer on which the user is working is most commonly running an AMD64 compatible processor: Buildroot is needed to cross-compile the operating system, for building the OscimpDigital
-drivers and libraries, and user applications. It will be assumed that the host computer is running a flavour of the Linux-based operating system.
+In the context of *oscimpDigital* ecosystem, targets are based on ARM processors (*Zynq* or *SocFPGA*) while the host computer on which the user is working is most commonly running an AMD64 compatible processor : Buildroot is needed to cross-compile the operating system, to build the OscimpDigital drivers, libraries, and user applications. It will be assumed that the host computer is running a flavor of the Linux-based operating system.
 
-Full Buildroot compilation will take anything from half an hour to several hours depending on internet connection and computer speed, and will require about 8 GB of disk space for a basic setup.
+Full buildroot compilation will take anything from half an hour to several hours depending on internet connection and computer speed, and requires about 8 GB of disk space for a basic setup.
 
 ## Structure
 
-Buildroot structure with an additional BR2_EXTERNAL repository used to extends package list and/or boards configuration.
+_Buildroot structure with an additional BR2_EXTERNAL repository to extend package list and/or boards configuration_
 
 ![brStruct](http://kmf2.trabucayre.com/br_struct.png)
 
 Buildroot structure is always the same with:
-- **configs**: directory where defaults boards configuration are stored
-- **package**: this directory contains many subdirectories with recipes to build libraries or applications
+- **configs**: directory where default boards configurations are stored
+- **package**: directory containing many sub-directories with recipes to build libraries or applications
 - **dl**: location where downloaded archives are stored
-- **board**: contain a subtree with files, patches and documentation about boards
-- **output**: this subtree is populate by buildroot with some important directories:
-  - **host**: everything mandatory to cross-compile (cross-compiler, libraries, tools used in build-time)  - **target**: directory where final binaries are installed, used to generate disk image
-  - **images**: final resulting files, with the most important (in red): sdcard.img. This file will be used to flash the SD-card
-  - **build**: buildroot working directory for cross-compile step
+- **board**: contains a sub-tree with files, patches and documentation about boards
+- **output**: contains a sub-tree populated by buildroot with some important directories :
+  - **host**: everything mandatory to cross-compile (cross-compiler, libraries, tools used at build-time)
+  - **target**: directory where final binaries are installed. Used to generate disk image.
+  - **images**: Resulting files, with the most important being _sdcard.img_ (in red). This file will be used to flash the SD-card
+  - **build**: buildroot working directory for the cross-compilation step
 
-The right part of the figure show an extension, with a similar structure. See below for more details.
+The right part of the figure shows an extension, with a similar structure. See below for more details.
 
-## How-to use it
+## Setup
 
 Buildroot supports a basic set of boards which does not include the Red Pitaya. To add
-support for a target board that is not officially supported, an additional repository must be cloned. This
-repository acts as a plugin for buildroot, providing a default
-configuration, known to work with *oscimpDigital*. This type of plugin is called
-[BR2_EXTERNAL](https://buildroot.org/downloads/manual/manual.html#outside-br-custom)
+support for a target board which is not officially supported, an additional repository must be cloned. This
+repository acts as a plugin for buildroot, providing a default configuration known to work with *oscimpDigital*. This type of plugin is called [BR2_EXTERNAL](https://buildroot.org/downloads/manual/manual.html#outside-br-custom)
 
 ### Prerequisites
 
