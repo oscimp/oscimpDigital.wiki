@@ -150,7 +150,7 @@ cd linux_driver
 ```
 And execute : 
 ```bash
-make install
+make install_nfsdir
 ```
 This command will build all drivers and install them in directory called `modules` below the directory defined by `$OSCIMP_DIGITAL_NFS/$BOARD_NAME`.
 
