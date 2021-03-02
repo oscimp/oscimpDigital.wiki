@@ -1,10 +1,11 @@
 # Xilinx Vivado
 
-This installation will require about 28 GB in /opt partition.
+This installation will require about 28 GB in /opt directory.
 
-Warning: on computers not setup to the English language, locales might not be appropriate
-for running Vivado which will crash with no error message. Check `/etc/locale.gen`: `en_US.UTF-8 UTF-8` 
-must be __UNcommented__. If it was commented: remove comment and execute as root `locale-gen`.
+**Warning:** on computers that are not setup in English, locales might be inappropriate for Vivado to run properly, and it will probably crash with no error message. Check that in the file `/etc/locale.gen`, the line `en_US.UTF-8 UTF-8` is __UNcommented__. If it was commented, remove the comment mark, save the file and execute as root the command :
+```
+locale-gen
+```
 
 ## Install Vivado HL WebPack 2019.2
 
