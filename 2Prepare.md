@@ -142,9 +142,13 @@ It will ask for the root password of the target board (`root` by default), and t
 
 ## drivers
 
-As for libraries, you need to have all required shell variables. Ensure that you used the `source settings.sh` with the terminal you are using.
+As for libraries, you need to have all required shell variables. Ensure that you used the `source settings.sh` with the terminal you are using. Then, we will have to make sure the buildroot toolchain path is included in your $PATH. If not,
+```
+export PATH=/somewhere/output/host/usr/bin:$PATH
+```
+where ``somewhere`` is the location of the buildroot, installed as described at https://github.com/trabucayre/redpitaya.
 
-Go to `linux_driver` directory :
+Then go in the `linux_driver` directory :
 ```bash
 cd linux_driver
 ```
