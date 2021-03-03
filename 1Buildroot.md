@@ -168,7 +168,7 @@ ssh root@192.168.0.10
 ```
 or through USB (com connector on Red Pitaya) using a tool like minicom (see the "Tweaks/minicom" section below for further details on minicom configuration)
 ```
-minicom -D /dev/ttyUSB0concerning minicom configuration f
+minicom -D /dev/ttyUSB0
 ```
 
 Tweaks
