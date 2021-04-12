@@ -160,7 +160,7 @@ This command will build all drivers and install them in directory called `module
 
 ## module_generator
 
-`module_generator` is a necessary tool to handle the CPU part of a project (see [gettingStarted](axi2led) for example). This tool is available in oscimpDigital/app/tools/module_generator, the [README](https://github.com/oscimp/app/blob/5efdc4da2ca1bf6bfd02ab6dbf13440dc5dc268b/tools/module_generator/README.md) of the module details how to build it. The program `module_generator` does require dedicated libraries so please have a detailed look at its install instructions and dependencies.
+`module_generator` is a necessary tool to handle the CPU part of a project (see [gettingStarted](axi2led) for example). This tool is available in oscimpDigital/app/tools/module_generator. In order to build it, make sure that the dependencies specified in the [README](https://github.com/oscimp/app/blob/5efdc4da2ca1bf6bfd02ab6dbf13440dc5dc268b/tools/module_generator/README.md) of the module are installed on your system, then go into the directory `oscimpDigital/app/tools/module_generator` and run `make install` to build it. More information on how to build it can be found in the README.
 
 ## Finalize the configuration of the host computer
 
