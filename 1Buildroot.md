@@ -44,7 +44,7 @@ wget https://buildroot.org/downloads/buildroot-YYYY.MM.R.tar.gz
 tar -xf buildroot-YYYY.MM.R.tar.gz
 ```
 
-Currently (March 1, 2021) YYYY.MM.R is 2020.11.1.
+Currently (June 12, 2025) YYYY.MM.R is 2024.11.1.
 
 ### Prepare board support for buildroot
 
